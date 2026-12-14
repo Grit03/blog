@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Link from "next/link";
+import Script from "next/script";
 import { Geist, Sriracha } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { MainNav } from "@/components/Header/MainNav";
@@ -41,6 +42,7 @@ const gaId =
   process.env.NODE_ENV === "production"
     ? process.env.NEXT_PUBLIC_GA_ID
     : undefined;
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -170,6 +172,19 @@ export default function RootLayout({
         <ScrollToTop />
         <Analytics />
         {gaId && <GoogleAnalytics gaId={gaId} />}
+        {clarityId && /^[a-z0-9]+$/i.test(clarityId) && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`
+              window.clarity = window.clarity || function () {
+                (window.clarity.q = window.clarity.q || []).push(arguments);
+              };
+              var clarityScript = document.createElement("script");
+              clarityScript.async = true;
+              clarityScript.src = "https://www.clarity.ms/tag/${clarityId}";
+              document.head.appendChild(clarityScript);
+            `}
+          </Script>
+        )}
       </body>
     </html>
   );
