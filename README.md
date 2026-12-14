@@ -46,6 +46,14 @@ pnpm dev
 
 브라우저에서 [http://localhost:3000](http://localhost:3000) 으로 접속합니다.
 
+### Microsoft Clarity 세션 녹화
+
+[Microsoft Clarity](https://clarity.microsoft.com/)에서 배포 URL로 프로젝트를 만들고, **Settings → Overview**에서 프로젝트 ID를 복사합니다.
+Vercel의 **Production** 환경에 `NEXT_PUBLIC_CLARITY_PROJECT_ID`로 등록한 뒤 재배포합니다. ID를 설정한 환경에서 Clarity가 실행됩니다.
+
+배포된 블로그에서 글을 열고 스크롤한 뒤 Clarity의 **Recordings** 탭에서 세션을 확인합니다.
+개발자 도구의 **Network** 탭에서도 `clarity.ms`의 `collect` 요청을 확인할 수 있습니다.
+
 ---
 
 ## 📜 스크립트
